@@ -1,5 +1,5 @@
 // Service Worker for DIL Oral App PWA (Network-First, full offline fallback)
-const CACHE_NAME = "dil-oral-v1.7";
+const CACHE_NAME = "dil-oral-v1.8";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -9,9 +9,8 @@ const PRECACHE = [
   "./js/store.js",
   "./js/app.js",
   "./manifest.webmanifest",
-  "./icons/icon-180.png",
-  "./icons/icon-512.png",
-  "./icons/icon.svg",
+  "./icons/icon-180.png?v=2",
+  "./icons/icon-512.png?v=2",
 ];
 
 self.addEventListener("install", (event) => {
