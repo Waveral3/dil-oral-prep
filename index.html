@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIL 口试备考助手 · INFO3999</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DIL口试" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#315efb" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#/">
+        <span class="brand-badge">DIL</span>
+        <span class="brand-text">
+          <strong>口试备考助手</strong>
+          <small>INFO3999 · 30% Oral</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" type="button" title="切换深色/浅色主题" aria-label="切换主题">◐</button>
+        <a class="icon-btn" href="#/settings" title="设置与进度导入导出" aria-label="设置">⚙</a>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#/" data-route="home">首页</a>
+      <a href="#/docs" data-route="docs">资料库</a>
+      <a href="#/ui" data-route="ui">UI反射</a>
+      <a href="#/vocab" data-route="vocab">词表</a>
+      <a href="#/bank" data-route="bank">题库</a>
+      <a href="#/mock" data-route="mock">模拟考</a>
+      <a href="#/templates" data-route="templates">骨架</a>
+      <a href="#/teach" data-route="teach">带教</a>
+    </nav>
+
+    <main id="view" class="view-container" role="main">
+      <noscript>
+        <div class="card">
+          <strong>需要启用 JavaScript 才能使用交互功能</strong>
+          <p class="small muted">如果你是在 iPhone 微信内置预览或「文件」App 里直接点开了本地 .html 文件，系统会屏蔽脚本。请改用 <strong>Safari</strong> 打开线上 HTTPS 网址，或用电脑运行 <code>启动手机同步.bat</code> 后扫码访问。</p>
+        </div>
+      </noscript>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/dil_data.js"></script>
+  <script src="js/md.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

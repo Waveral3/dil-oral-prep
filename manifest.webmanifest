@@ -1,0 +1,28 @@
+{
+  "name": "DIL 口试备考助手 · INFO3999",
+  "short_name": "DIL口试",
+  "description": "INFO3999 Digital Information Literacy 全英文口试备考助手（离线可用）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11141c",
+  "theme_color": "#315efb",
+  "icons": [
+    {
+      "src": "icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
