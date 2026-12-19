@@ -2353,8 +2353,9 @@
     html += "</section>";
 
     html += '<section class="card stack">';
-    html += '  <div class="card-title"><span>课程信息与危险操作</span></div>';
+    html += '  <div class="card-title"><span>课程信息与说明书</span></div>';
     html += '  <div class="small muted">' + MD.escape(DATA.meta.course) + " · " + MD.escape(DATA.meta.institution) + " · " + MD.escape(DATA.meta.year) + "<br>Module Leader: " + MD.escape(DATA.meta.moduleLeader) + "<br>CDUT 官方引用指南：" + MD.escape(DATA.meta.citationGuideUrl) + "</div>";
+    html += '  <button type="button" class="btn primary" id="setOpenManual">📖 查看软件使用说明书</button>';
     html += '  <button class="btn bad" id="setReset">重置全部学习进度</button>';
     html += "</section>";
 
@@ -2440,6 +2441,14 @@
       } catch (err) {
         showToast("导入失败：" + err.message);
       }
+    });
+
+    const omBtn = document.getElementById("setOpenManual");
+    if (omBtn) omBtn.addEventListener("click", function () {
+      docsTab = "raw";
+      docsRawId = "d0";
+      docsQuery = "";
+      location.hash = "#/docs";
     });
 
     document.getElementById("setReset").addEventListener("click", function () {
@@ -2709,7 +2718,7 @@
   let docsQSec = "all";
   let docsQShow = true;
   let docsVWeek = "all";
-  let docsRawId = "d1";
+  let docsRawId = "d0";
 
   function renderDocs() {
     setActiveNav("docs");
@@ -2725,7 +2734,7 @@
         ["qbank", "题库全题解 (32)"],
         ["vocab", "官方词表 (174)"],
         ["handbook", "手册与评分规范"],
-        ["raw", "原始文档 (4)"],
+        ["raw", "说明书与原档 (" + (DATA.rawDocs ? DATA.rawDocs.length : 0) + ")"],
       ].forEach(function (tb) {
         html += '<button type="button" class="subtab-btn' + (docsTab === tb[0] ? " active" : "") + '" data-dtab="' + tb[0] + '">' + tb[1] + "</button>";
       });

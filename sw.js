@@ -1,5 +1,5 @@
 // Service Worker for DIL Oral App PWA (Network-First, full offline fallback)
-const CACHE_NAME = "dil-oral-v1.4";
+const CACHE_NAME = "dil-oral-v1.5";
 const PRECACHE = [
   "./",
   "./index.html",
