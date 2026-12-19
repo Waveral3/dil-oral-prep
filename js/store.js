@@ -399,13 +399,13 @@
         state.uiPrefs.ttsRate || 1,
       ],
     };
-    return "DIL1:" + utf8ToB64Url(JSON.stringify(compact));
+    return "DIL1." + utf8ToB64Url(JSON.stringify(compact));
   }
 
   function importSyncCode(raw) {
-    const txt = String(raw || "").replace(/\s+/g, "");
+    const txt = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "");
     if (!txt) throw new Error("同步码为空");
-    if (txt.indexOf("DIL1:") === 0) {
+    if (/^dil1[:.~#]/i.test(txt)) {
       const jsonStr = b64UrlToUtf8(txt.slice(5));
       const c = JSON.parse(jsonStr);
       if (!c || c.v !== 1) throw new Error("不支持的同步码版本");
