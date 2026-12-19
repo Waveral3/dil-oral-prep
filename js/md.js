@@ -21,6 +21,13 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     // Italic (single *)
     s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    // Links [label](url): allow only http(s) hyperlinks; render plain label otherwise
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
+      if (/^https?:\/\//i.test(url)) {
+        return '<a href="' + url + '" target="_blank" rel="noopener">' + label + "</a>";
+      }
+      return label;
+    });
     // Restore codes
     s = s.replace(/\u0000CODE(\d+)\u0000/g, function (_, idx) {
       return codes[Number(idx)];
@@ -121,11 +128,11 @@
           rows.push(parseRow(lines[i]));
           i++;
         }
-        let html = "<table><thead><tr>" + headers.map(function (h) { return "<th>" + inline(h) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        let html = '<div class="table-wrap"><table><thead><tr>' + headers.map(function (h) { return "<th>" + inline(h) + "</th>"; }).join("") + "</tr></thead><tbody>";
         rows.forEach(function (r) {
           html += "<tr>" + r.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>";
         });
-        html += "</tbody></table>";
+        html += "</tbody></table></div>";
         out.push(html);
         continue;
       }
@@ -141,10 +148,14 @@
         continue;
       }
 
-      // Unordered list (supports nested sub-lists and - [ ] checkboxes)
+      // Unordered list (supports nested sub-lists including numbered children and - [ ] checkboxes)
       if (/^[-*]\s+/.test(trim)) {
         const listLines = [];
-        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const baseIndent = indentOf(line);
+        while (
+          i < lines.length &&
+          (/^\s*[-*]\s+/.test(lines[i]) || (indentOf(lines[i]) > baseIndent && /^\s*\d+\.\s+/.test(lines[i])))
+        ) {
           listLines.push(lines[i]);
           i++;
         }
